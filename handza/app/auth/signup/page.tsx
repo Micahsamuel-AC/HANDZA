@@ -1,11 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase";
 import { Zap, Eye, EyeOff, ArrowRight, Users, Briefcase } from "lucide-react";
 
-export default function SignupPage() {
+function SignupForm() {
   const router = useRouter();
   const params = useSearchParams();
   const [role, setRole] = useState<"worker" | "employer">(
@@ -35,7 +35,6 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen bg-lgray flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        {/* Logo */}
         <Link href="/" className="flex items-center justify-center gap-2 mb-8">
           <div className="w-9 h-9 bg-handza rounded-xl flex items-center justify-center shadow-lg shadow-handza/30">
             <Zap size={20} className="text-white" />
@@ -47,7 +46,6 @@ export default function SignupPage() {
           <h1 className="font-heading text-2xl font-bold text-navy mb-1">Create your account</h1>
           <p className="text-gray-500 text-sm mb-6">Free forever. No credit card required.</p>
 
-          {/* Role toggle */}
           <div className="grid grid-cols-2 gap-3 mb-6 p-1 bg-lgray rounded-2xl">
             {(["worker", "employer"] as const).map((r) => (
               <button key={r} onClick={() => setRole(r)}
@@ -105,5 +103,17 @@ export default function SignupPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-lgray flex items-center justify-center">
+        <div className="w-10 h-10 border-4 border-handza border-t-transparent rounded-full animate-spin" />
+      </div>
+    }>
+      <SignupForm />
+    </Suspense>
   );
 }
